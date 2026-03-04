@@ -138,7 +138,8 @@ export default class AnalyticsIncident extends AuthenticatedBaseCommand<typeof A
     })
 
     if (analytics.length === 0) {
-      this.error('No analytics found', { exit: 0 })
+      this.warn('No analytics found')
+      return
     }
 
     if (this.flags.json) {

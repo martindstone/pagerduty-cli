@@ -231,7 +231,8 @@ export default class IncidentList extends ListBaseCommand<typeof IncidentList> {
     })
 
     if (incidents.length === 0) {
-      this.error('No incidents found', { exit: 0 })
+      this.warn('No incidents found')
+      return
     }
 
     if (this.flags.notes) {

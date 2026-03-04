@@ -120,7 +120,8 @@ export default class AnalyticsIncidentRaw extends AuthenticatedBaseCommand<typeo
     })
 
     if (analytics.length === 0) {
-      this.error('No analytics found', { exit: 0 })
+      this.warn('No analytics found')
+      return
     }
 
     if (this.flags.json) {

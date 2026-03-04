@@ -51,7 +51,8 @@ export default class OrchestrationList extends AuthenticatedBaseCommand<typeof O
       stopSpinnerWhenDone: false,
     })
     if (globalOrchestrations.length === 0) {
-      this.error('No global orchestrations found', { exit: 0 })
+      this.warn('No global orchestrations found')
+      return
     }
 
     const reqs: PD.Request[] = []
